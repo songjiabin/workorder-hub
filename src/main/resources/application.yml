@@ -1,0 +1,11 @@
+# Spring Boot 主配置文件：启动时会自动从 src/main/resources 下加载本文件。
+# 后续拆分多环境时，还会在这里通过 spring.profiles.active 切换 dev / prod 配置。
+
+spring:
+  application:
+    # 应用名称，用于在日志、健康检查及后续服务注册/监控中唯一标识当前后端服务
+    name: workorder-hub
+
+server:
+  # 内嵌 Tomcat 的 HTTP 监听端口，本地启动后通过 http://localhost:8080 访问
+  port: 8080

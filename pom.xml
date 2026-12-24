@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        父工程：spring-boot-starter-parent
+        作用：统一管理 Spring Boot 及常用第三方依赖的版本号（避免自己写版本冲突）、
+             默认使用 UTF-8 编码、并默认配置好编译插件及 -parameters 编译参数
+             （让 Spring MVC 在反射时能直接拿到方法参数名）。
+        <relativePath/> 为空标签，表示直接从本地/远程 Maven 仓库查找父 POM，
+        不去上一级目录寻找 pom.xml。
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.4</version>
+        <relativePath/>
+    </parent>
+
+    <!-- 项目自身坐标：组织/公司域名反写、项目模块名、版本号（SNAPSHOT 表示开发快照版） -->
+    <groupId>com.workorder</groupId>
+    <artifactId>workorder-hub</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>workorder-hub</name>
+    <description>工单协同平台后端（v0.1 企业级最小工程骨架）</description>
+
+    <!-- 全局属性：指定编译与运行的 JDK 版本为 Java 21（LTS） -->
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Web 开发核心启动器：内置 Spring MVC、内嵌 Tomcat 服务器与 Jackson JSON 序列化 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 接口入参自动校验启动器：底层引入 Jakarta Bean Validation 与 Hibernate Validator，
+             配合 DTO 字段注解（如 @NotBlank）和 Controller 参数前的 @Valid 自动拦截非法请求 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- 测试全家桶启动器：内置 JUnit 5、Mockito、MockMvc 与 AssertJ；
+             scope=test 表示仅在测试阶段生效，不会被打包进最终的正式 jar 包 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Spring Boot 官方打包插件：把项目代码、所有依赖和内嵌 Tomcat 打成一个可执行 fat JAR，
+                 线上可以直接用 java -jar workorder-hub-0.1.0-SNAPSHOT.jar 启动 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
